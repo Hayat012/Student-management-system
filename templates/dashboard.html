@@ -1,0 +1,173 @@
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Dashboard</title>
+            <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+        </head>
+        <body>
+            
+
+            <!-- YOUR ORIGINAL HTML (100% SAME) -->
+            <div class="navbar">
+                <div class="nav-left">
+                    <h2>Student Management System</h2>
+                </div>
+                <div class="nav-right">
+                    <span>Welcome, {{ user }}</span>
+                    <span id="time"></span>
+                    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="sidebar">
+                    <a href="{{ url_for('dashboard') }}" class="active">🏠 Dashboard</a>
+                    <a href="{{ url_for('teachers') }}">👩‍🏫 Manage Teachers</a>
+                    <a href="{{ url_for('add_teacher') }}">➕ Add Teacher</a>
+                    <a href="{{ url_for('teacher_login') }}">📝 Teacher Login</a>
+                </div>
+
+                <div class="main-content">
+                    <h1 class="animate-on-scroll">Dashboard Overview 👋</h1>
+
+                    <div class="card-container">
+                        <div class="card animate-on-scroll">
+                            <h3>👨‍🎓 Total Students</h3>
+                            <p class="number">{{ total_students }}</p>
+                            <p>Active students this semester</p>
+                        </div>
+
+                        <div class="card animate-on-scroll">
+                            <h3>👩‍🏫 Total Teachers</h3>
+                            <p class="number">{{ total_teachers }}</p>
+                            <p>Qualified teaching staff</p>
+                        </div>
+
+                        <div class="card animate-on-scroll">
+                            <h3>➕ Add Teacher</h3>
+                            <p>Create new teacher record</p>
+                            <a href="{{ url_for('add_teacher') }}" class="btn">Add Teacher</a>
+                        </div>
+
+                        <div class="card animate-on-scroll">
+                            <h3>🔧 Manage Teachers</h3>
+                            <p>View all teachers list</p>
+                            <a href="{{ url_for('teachers') }}" class="btn">Manage</a>
+                        </div>
+
+                        <div class="card animate-on-scroll">
+                            <h3>📝 Teacher Login</h3>
+                            <p>Teachers login panel</p>
+                            <a href="{{ url_for('teacher_login') }}" class="btn">Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YOUR ORIGINAL JS + Extra animations -->
+            
+            
+            <script>
+            // 1. Enhanced Live Clock
+            function updateTime() {
+                const now = new Date();
+                const timeString = now.toLocaleString('en-IN', {
+                    weekday: 'short',
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                });
+                document.getElementById("time").innerHTML = `🕐 ${timeString}`;
+            }
+            setInterval(updateTime, 1000);
+            updateTime();
+
+            // 2. Scroll Animations (Tumhara same + better)
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -10% 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        observer.unobserve(entry.target); // Performance boost
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+
+            // 3. Navbar Scroll Effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(15, 32, 39, 0.98)';
+                    navbar.style.boxShadow = '0 8px 32px rgba(0,0,0,0.4)';
+                } else {
+                    navbar.style.background = 'rgba(15, 32, 39, 0.95)';
+                    navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+                }
+            });
+
+            // 4. Button Click Animations
+            document.querySelectorAll('.btn, .logout-btn, .sidebar a').forEach(el => {
+                el.addEventListener('click', function(e) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+
+            // 5. Sidebar Smooth Hover
+            document.querySelectorAll('.sidebar a').forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    link.style.transform = 'translateX(12px)';
+                });
+                link.addEventListener('mouseleave', () => {
+                    link.style.transform = 'translateX(0)';
+                });
+            });
+
+            // 6. Counter Animation (Numbers ke liye)
+            function animateCounter(el, target) {
+                let current = 0;
+                const increment = target / 100;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = Math.floor(current).toLocaleString();
+                }, 20);
+            }
+
+            // Page load complete hone ke baad
+            window.addEventListener('load', () => {
+                // Counter animation trigger
+                const numbers = document.querySelectorAll('.number');
+                numbers.forEach(num => {
+                    const target = parseInt(num.textContent.replace(/,/g, ''));
+                    if (!isNaN(target)) {
+                        num.textContent = '0';
+                        setTimeout(() => animateCounter(num, target), 1000);
+                    }
+                });
+            });
+
+            // 7. Performance - Remove scroll listeners jab niche pahunch jao
+            let ticking = false;
+            function updateScroll() {
+                ticking = false;
+            }
+        </script>
+        </body>
+        </html>

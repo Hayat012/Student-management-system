@@ -1,0 +1,41 @@
+<!-- teacher.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers Management</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/teacher.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>👨‍🏫 Teachers List</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for teacher in teachers %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ teacher.name }}</td>
+                    <td>{{ teacher.email }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">No teachers found!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a class="btn" href="{{ url_for('add_teacher') }}">➕ Add New Teacher</a>
+        <a class="btn" href="{{ url_for('dashboard') }}">🏠 Back to Dashboard</a>
+    </div>
+</body>
+</html>

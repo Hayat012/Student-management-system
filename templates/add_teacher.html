@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Teacher - Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/add_teacher.css') }}">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <div class="navbar">
+        <div class="nav-left">
+            <h2><i class="fas fa-graduation-cap"></i> Student Management</h2>
+        </div>
+        <div class="nav-right">
+            <a href="{{ url_for('dashboard') }}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="card">
+            <!-- Header with Icon -->
+            <div class="header-section">
+                <div class="teacher-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h2>Add New Teacher</h2>
+                <p class="subtitle">Fill in the details to create a new teacher account</p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            <i class="fas {% if category == 'success' %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Form -->
+            <form method="POST" novalidate>
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label for="name">
+                        <i class="fas fa-user"></i> Full Name
+                    </label>
+                    <input 
+                        type="text" 
+                        name="name" 
+                        id="name" 
+                        placeholder="Enter teacher's full name (e.g. John Doe)"
+                        required
+                    >
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        id="email" 
+                        placeholder="teacher@example.com"
+                        required
+                    >
+                </div>
+
+                <!-- Phone (Optional) -->
+                <div class="form-group">
+                    <label for="phone">
+                        <i class="fas fa-phone"></i> Phone Number (Optional)
+                    </label>
+                    <input 
+                        type="tel" 
+                        name="phone" 
+                        id="phone" 
+                        placeholder="+1 (555) 123-4567"
+                    >
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            name="password" 
+                            id="password" 
+                            placeholder="Minimum 8 characters"
+                            required
+                        >
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Teacher
+                    </button>
+                    <a href="{{ url_for('teachers') }}" class="btn btn-secondary">
+                        <i class="fas fa-list"></i> View All Teachers
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Password Toggle
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        // Form Validation Feedback
+        document.querySelectorAll('input[required]').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value.trim() === '') {
+                    this.style.borderColor = 'rgba(231, 76, 60, 0.5)';
+                } else {
+                    this.style.borderColor = 'rgba(241, 196, 15, 0.5)';
+                }
+            });
+            
+            input.addEventListener('focus', function() {
+                this.style.borderColor = 'rgba(241, 196, 15, 0.8)';
+            });
+        });
+
+        // Submit Loading State
+        document.querySelector('form').addEventListener('submit', function() {
+            const btn = this.querySelector('.btn-primary');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+            btn.disabled = true;
+            
+            // Reset on error (optional)
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 5000);
+        });
+
+        // Input Animation
+        document.querySelectorAll('.form-group').forEach(group => {
+            const input = group.querySelector('input');
+            input.addEventListener('focus', () => {
+                group.style.transform = 'scale(1.02)';
+            });
+            input.addEventListener('blur', () => {
+                group.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

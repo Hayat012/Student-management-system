@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Login - Student Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Tlogin.css') }}">
+</head>
+<body>
+
+<!-- Back to Dashboard Button -->
+<a href="/dashboard" class="back-dashboard-btn">⬅ Back to Dashboard</a>
+
+<div class="login-container">
+    <h2>Teacher Login</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit" class="login-btn">Login</button>
+    </form>
+</div>
+
+</body>
+</html>

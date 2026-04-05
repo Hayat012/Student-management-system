@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Marks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/marks.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h1 class="logo">Student Management</h1>
+</div>
+
+<!-- Heading -->
+<div class="heading">
+    <h1>Add Marks</h1>
+    <p>Student: {{ student.name }}</p>
+</div>
+
+<!-- Form Section -->
+<div class="main-content">
+    <div class="card">
+
+        <form method="POST">
+
+            <!-- Subject -->
+            <label>Subject</label>
+            <input type="text" name="subject" placeholder="Enter Subject Name" required>
+
+            <!-- Marks Table -->
+            <table class="marks-table">
+
+                <tr>
+                    <th>Sessional 1</th>
+                    <th>Sessional 2</th>
+                    <th>PUT</th>
+                    <th>Total Internal</th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <input type="number" name="sessional1" placeholder="0-30">
+                    </td>
+
+                    <td>
+                        <input type="number" name="sessional2" placeholder="0-70">
+                    </td>
+
+                    <td>
+                        <input type="number" name="put" placeholder="0-70">
+                    </td>
+
+                    <td>
+                        <input type="number" name="total_internal" placeholder="0-30">
+                    </td>
+                </tr>
+
+            </table>
+
+            <button type="submit" class="btn">Submit Marks</button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- Back Button -->
+<a href="{{ url_for('teacher_dashboard') }}" class="back-btn">⬅ Back</a>
+
+</body>
+</html>

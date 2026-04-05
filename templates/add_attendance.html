@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance - {{ student.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/attendance.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h1 class="logo">Student Management</h1>
+</div>
+
+<div class="container">
+
+    <h2>Attendance - {{ student.name }}</h2>
+
+    <form method="POST">
+
+        <table class="attendance-table">
+            <tr>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            {% for day in month_days %}
+            <tr>
+
+                <!-- Date + Day -->
+                <td>
+                    {{ day.strftime("%d-%b-%Y") }} 
+                    ({{ day.strftime("%A") }})
+                </td>
+
+                <td>
+                    <select name="status_{{ day.day }}">
+
+                        <option value="">Select</option>
+
+                        <option value="Present"
+                        {% if existing_attendance.get(day.day) == 'Present' %}selected{% endif %}>
+                        Present
+                        </option>
+
+                        <option value="Absent"
+                        {% if existing_attendance.get(day.day) == 'Absent' %}selected{% endif %}>
+                        Absent
+                        </option>
+
+                        <!-- NEW OPTION -->
+                        <option value="Holiday"
+                        {% if existing_attendance.get(day.day) == 'Holiday' %}selected{% endif %}>
+                        Holiday
+                        </option>
+
+                    </select>
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <button type="submit" class="save-btn">Save Attendance</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

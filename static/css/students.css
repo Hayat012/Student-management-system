@@ -1,0 +1,319 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    min-height: 100vh;
+    color: #e1e8ed;
+    padding: 2rem 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 25% 25%, rgba(241,196,15,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(243,156,18,0.06) 0%, transparent 50%);
+    animation: bgPulse 18s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes bgPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* HEADING - BALANCED */
+h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #f1c40f, #f39c12);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.3px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 3px;
+    background: linear-gradient(90deg, #f1c40f, #f39c12);
+    border-radius: 2px;
+}
+
+/* TABLE WRAPPER */
+.table-wrapper {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 2.5rem;
+}
+
+/* TABLE - CLEAN */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+}
+
+/* HEADERS */
+tr:first-child {
+    background: rgba(241, 196, 15, 0.12);
+}
+
+th {
+    padding: 18px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: #1b1a18;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+/* TABLE ROWS */
+tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+tr:hover {
+    background: rgba(241, 196, 15, 0.06);
+    transform: translateY(-1px);
+}
+
+tr:last-child {
+    border-bottom: none;
+}
+
+td {
+    padding: 18px 20px;
+    color: #050606;
+    font-weight: 500;
+}
+
+/* CLICKABLE NAME - SPECIAL STYLING */
+td a {
+    color: #222017;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+    background: rgba(241, 196, 15, 0.1);
+}
+
+td a:hover {
+    background: rgba(241, 196, 15, 0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(241, 196, 15, 0.3);
+    color: #f39c12;
+}
+
+/* ID COLUMN */
+td:first-child {
+    font-weight: 700;
+    color: #15140e;
+    text-align: center;
+    width: 70px;
+}
+
+/* ROLL NO COLUMN */
+td:nth-child(4) {
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    color: #0d0f10;
+}
+
+/* NO DATA STATE */
+.no-data {
+    text-align: center;
+    padding: 3.5rem 2rem;
+    color: #0c0e0f;
+    font-size: 1.15rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 16px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.btn {
+    padding: 14px 28px;
+    background: linear-gradient(45deg, #f1c40f, #f39c12);
+    color: #1a1a1a;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 25px rgba(241, 196, 15, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    min-width: 220px;
+    justify-content: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(241, 196, 15, 0.6);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    body {
+        padding: 1.5rem 0;
+    }
+    
+    .container {
+        padding: 0 6%;
+    }
+    
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .table-wrapper {
+        border-radius: 12px;
+        margin-bottom: 2rem;
+    }
+    
+    table {
+        min-width: 650px;
+        font-size: 0.95rem;
+    }
+    
+    th, td {
+        padding: 14px 16px;
+    }
+    
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        padding: 16px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    th, td {
+        padding: 12px 14px;
+        font-size: 0.92rem;
+    }
+    
+    .btn {
+        padding: 14px 20px;
+        font-size: 0.95rem;
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .no-data {
+        padding: 2.5rem 1.5rem;
+        font-size: 1.05rem;
+    }
+}
+
+/* MOBILE TABLE SCROLL */
+@media (max-width: 768px) {
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar {
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(241, 196, 15, 0.6);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(243, 156, 18, 0.8);
+}
+
+/* ROW ANIMATIONS */
+tr {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+tr:nth-child(odd) { animation-delay: 0.1s; }
+tr:nth-child(even) { animation-delay: 0.15s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

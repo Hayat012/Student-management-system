@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Marks</title>
+
+<style>
+
+body{
+font-family: 'Segoe UI', Arial, sans-serif;
+background: linear-gradient(135deg,#eef2f7,#dfe7f1);
+margin:0;
+padding:0;
+}
+
+.container{
+width:420px;
+margin:80px auto;
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 8px 25px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.container:hover{
+transform:translateY(-3px);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+color:#333;
+letter-spacing:1px;
+}
+
+label{
+display:block;
+margin-top:12px;
+font-weight:600;
+color:#444;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:6px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+transition:0.2s;
+}
+
+input:focus{
+border-color:#007bff;
+outline:none;
+box-shadow:0 0 5px rgba(0,123,255,0.4);
+}
+
+.buttons{
+margin-top:25px;
+display:flex;
+justify-content:space-between;
+gap:10px;
+}
+
+.update-btn,
+.delete-btn{
+flex:1;
+background: linear-gradient(135deg,#4facfe,#007bff);
+color:white;
+border:none;
+padding:10px;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+font-weight:600;
+transition:all 0.3s ease;
+}
+
+.update-btn:hover,
+.delete-btn:hover{
+transform: translateY(-2px) scale(1.05);
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+background: linear-gradient(135deg,#007bff,#0056d2);
+}
+
+.update-btn:active,
+.delete-btn:active{
+transform:scale(0.95);
+}
+
+@media (max-width:500px){
+.container{
+width:90%;
+margin-top:40px;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Marks</h2>
+
+<form method="POST">
+
+<label>Sessional 1</label>
+<input type="number" name="sessional1" value="{{ mark.sessional1 }}">
+
+<label>Sessional 2</label>
+<input type="number" name="sessional2" value="{{ mark.sessional2 }}">
+
+<label>PUT</label>
+<input type="number" name="put" value="{{ mark.put }}">
+
+<label>Total Internal</label>
+<input type="number" name="total_internal" value="{{ mark.total_internal }}">
+
+<div class="buttons">
+
+<button type="submit" class="update-btn">
+Update Marks
+</button>
+
+<button type="submit" name="delete" class="delete-btn">
+Delete Marks
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

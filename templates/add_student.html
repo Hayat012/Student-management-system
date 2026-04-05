@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/add_student.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Student Management System</h2>
+</div>
+
+<div class="main-content">
+    <h1>Add New Student 👨‍🎓</h1>
+
+    <!-- 🔷 Toast / Flash Notification -->
+    <div id="flash-message">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="toast">{{ msg }} <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span></div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="card">
+        <form method="POST">
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Age</label>
+            <input type="number" name="age" required>
+
+            <label>Course</label>
+            <input type="text" name="course" required>
+
+            <label>Branch</label>
+            <input type="text" name="branch" required>
+
+            <label>Roll No</label>
+            <input type="number" name="roll_no" required>
+
+            <label for="address">address</label>
+            <input id="address" name="address" required><textare>
+
+
+            <button type="submit" class="btn">Add Student</button>
+        </form>
+    </div>
+</div>
+
+<!-- 🔷 Back Button -->
+<a href="/dashboard" class="back-btn">⬅ Back</a>
+
+</body>
+</html>

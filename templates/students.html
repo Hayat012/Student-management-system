@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students List</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/students.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>All Students</h2>
+
+{% if students %}
+
+<table border="1" cellpadding="10" style="background:white; color:black;">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Roll No</th>
+<th>Address</th>
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student.id }}</td>
+
+<!-- NAME CLICKABLE -->
+<td>
+<a href="{{ url_for('student_detail', student_id=student.id) }}">
+{{ student.name }}
+</a>
+</td>
+
+<td>{{ student.email }}</td>
+
+<td>{{ student.roll_no }}</td>
+
+<td>{{ student.address }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<p class="no-data">No students found in database.</p>
+
+{% endif %}
+
+<div class="buttons">
+
+<a href="{{ url_for('teacher_dashboard') }}" class="btn">
+⬅ Back to Teacher Dashboard
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
